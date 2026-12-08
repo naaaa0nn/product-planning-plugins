@@ -45,17 +45,13 @@ North StarとStrategyは一つの資料へ混ぜない。North Starは長期の�
 
 ## インストール
 
-インストールするのは`product-planning@product-planning`です。外部の工程を実行するため、`grill@grill`、`write-doc@write-doc`も必要です。下のコマンドには、それらも含めています。
+インストールするのは`product-planning@product-planning`だけです。ほかのpluginは要りません。
 
 ### Codex
 
 利用するCodexと同じ設定環境で実行してください。
 
 ```bash
-codex plugin marketplace add nakamori-naoya/grill-plugins
-codex plugin add grill@grill
-codex plugin marketplace add nakamori-naoya/write-doc-plugins
-codex plugin add write-doc@write-doc
 codex plugin marketplace add nakamori-naoya/product-planning-plugins
 codex plugin add product-planning@product-planning
 codex plugin list
@@ -69,10 +65,6 @@ codex plugin list
 
 ```bash
 CLAUDE_PLUGIN_SCOPE=user
-claude plugin marketplace add nakamori-naoya/grill-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install grill@grill --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin marketplace add nakamori-naoya/write-doc-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install write-doc@write-doc --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin marketplace add nakamori-naoya/product-planning-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin install product-planning@product-planning --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin list
@@ -104,20 +96,15 @@ claude plugin update product-planning@product-planning --scope "$CLAUDE_PLUGIN_S
 claude plugin list
 ```
 
-更新後はClaude Codeを再起動してください。外部の依存パッケージも使っている場合は、それぞれのREADMEの更新手順を実行してください。
+更新後はClaude Codeを再起動してください。
 
 marketplaceの取得と、インストール済みパッケージの更新は分けて確認します。同じバージョンとして公開された変更は、更新コマンドだけでは反映されない場合があります。「最新」と表示された場合は公開バージョンを確認し、キャッシュ内のファイルを直接編集しないでください。
 
 コマンドは2026-09-06時点のCLIヘルプと、[Codexのmarketplace管理](https://developers.openai.com/plugins/build/plugins)、[Claude Codeの更新仕様](https://code.claude.com/docs/en/plugins-reference#plugin-update)を確認しています。
 
-## インストール済みである必要があるplugin
+## 未決と資料の書き方
 
-このrepository外の依存だけを記載する。
-
-- `grill@grill`
-- `write-doc@write-doc`
-
-各入口は、利用者に問うときに `grill` を、資料を保存するときに `write-doc` を呼ぶ。資料の文章と図は、`write-doc` の書くときの規範と図解ガイドに従う。それ以外の相手の内部の作りには依存しない。
+各入口は利用者に直接問わない。答えで資料の結論が変わる論点に当たったら、論点、具体例か反例、選択肢、推奨と理由を未決として返して止まる。未決を利用者に尋ねるのは、入口を呼んだ側である。答えを次の呼び出しの入力に渡すと、入口はそれを根拠に続ける。資料は、各入口が持つテンプレートと見本に従って入口が自分で書き、保存する。
 
 ## 設定
 
