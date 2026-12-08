@@ -29,7 +29,7 @@ description: 困りごと、思い、状況の断片、思いついた解決策�
 
 1. 依頼と資料を読み、困りごと、思い、状況の断片、解決策に分け、関わる人を挙げる。
 2. 本質か最も危うい前提を変えうることを、最近の具体的な出来事の問いとして grill で依頼者に問う。出来事を尋ねる問いには推奨を付けない。例の出来事を示すと、依頼者がそれに合わせた作り話で同意しやすくなるからで、これは grill の推奨を添える決まりに対する、この入口の例外である。
-3. 本文を書き、write-doc で problem-hypothesis 型として保存する。節と各節に書くことは write-doc skill の `assets/templates/problem-hypothesis.md` に、見本は `assets/examples/problem-hypothesis.example.md` にある。
+3. `assets/templates/problem-hypothesis.md` を論点の案内に、`assets/examples/problem-hypothesis.example.md` を判断の分かれ目の見本にして本文を組む。どちらも写す対象ではない。保存は write-doc に頼み、素材と保存先に加えて、追加で従う資料としてこのテンプレートを渡す。文章と図は、write-doc の書くときの規範と図解ガイドに従う。
 4. 最後に依頼者の出来事から課題と価値仮説の抜けを探し、資料の各主張から出来事へ戻って、根拠のない解決策や今は要らない機能を外す。本質が症状を説明し、最初に確かめる前提と方法が対応するかも確かめる。
 
 ## 止まるとき
